@@ -1,3 +1,5 @@
+import { asset } from './assets';
+
 export type Memory = {
   id: string;
   src: string;
@@ -22,7 +24,6 @@ export type Story = {
   chapters: Chapter[];
   letter: string;
 };
-
 export const MONTHS = [
   'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
   'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь',
@@ -155,7 +156,7 @@ export function createDefaultStory(): Story {
       title: CHAPTER_TITLES[month],
       memories: REAL_MEMORIES[month].map((memory, index) => ({
         id: `real-${month}-${index}`,
-        src: `/images/memories/${memory.file}`,
+        src: asset(`images/memories/${memory.file}`),
         caption: memory.caption,
         date: memory.date,
         ...(memory.contain ? { contain: true } : {}),
@@ -164,7 +165,7 @@ export function createDefaultStory(): Story {
       title: CHAPTER_TITLES[month],
       memories: PHOTO_IDS[month].map((photo, index) => ({
         id: `demo-${month}-${index}`,
-        src: `/images/memory-${photo}.jpg`,
+        src: asset(`images/memory-${photo}.jpg`),
         caption: index === 0 ? CAPTIONS[month] : 'Ещё один кадр из того самого дня. Маленькое напоминание о том, как нам было хорошо вместе.',
         date: `2026-${String(month + 1).padStart(2, '0')}-${index ? '18' : '06'}`,
         demo: true,

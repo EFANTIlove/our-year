@@ -11,6 +11,8 @@ const __dirname = path.dirname(__filename);
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), viteSingleFile()],
+  // GitHub Pages отдаёт репозиторий в подпапке /our-year/. В разработке база — '/'.
+  base: process.env.NODE_ENV === 'production' ? '/our-year/' : '/',
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),

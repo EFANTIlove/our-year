@@ -1,4 +1,5 @@
 import { seasonForMonth, type Season } from './story';
+import { asset } from './assets';
 
 let context: AudioContext | null = null;
 let timer: ReturnType<typeof setInterval> | null = null;
@@ -8,8 +9,8 @@ let musicPlaying = false;
 
 /** Настоящие треки весны и лета; осень и зиму играет синтезаторная мелодия игры. */
 const TRACKS: Partial<Record<Season, string>> = {
-  spring: '/music/spring.mp3',
-  summer: '/music/summer.mp3',
+  spring: asset('music/spring.mp3'),
+  summer: asset('music/summer.mp3'),
 };
 
 const melody = [
