@@ -6,11 +6,10 @@ import type { Story } from '../lib/story';
 type Props = {
   story: Story;
   onStart: () => void;
-  onCustomize: () => void;
   onHelp: () => void;
 };
 
-export default function WelcomeScreen({ story, onStart, onCustomize, onHelp }: Props) {
+export default function WelcomeScreen({ story, onStart, onHelp }: Props) {
   const completed = collectedMonths(story);
   const next = nextChapterIndex(story);
   const startLabel = completed === 0
@@ -45,7 +44,6 @@ export default function WelcomeScreen({ story, onStart, onCustomize, onHelp }: P
       <div className="welcome-actions">
         <button className="pixel-button welcome-start" onClick={onStart} autoFocus>{startLabel}</button>
         <div className="welcome-links">
-          <button className="text-button" onClick={onCustomize}>Настроить историю</button>
           <button className="text-button" onClick={onHelp}>Как играть</button>
         </div>
       </div>

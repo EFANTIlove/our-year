@@ -168,46 +168,9 @@ try {
   await page.getByRole('button', { name: 'Вернуться в наш мир' }).click();
   console.log('PASS: final gift, personal letter and credits');
 
-  await page.getByRole('button', { name: 'Сделать игру своей' }).click();
-  await page.getByLabel('Первый герой').fill('Саша');
-  await page.getByLabel('Второй герой').fill('Маша');
-  await page.getByLabel('Год вашей истории').fill('2025');
-  await page.getByRole('tab', { name: 'Месяцы' }).click();
-  await page.getByLabel('Загрузить фотографии').setInputFiles('public/images/memory-2351273.jpg');
-  await expect(page.locator('.editor-photo-list > button')).toHaveCount(6);
-  await page.getByLabel('Что было в этот день?').fill('Наш настоящий завтрак. Проверка личной истории.');
-  await page.getByLabel('Дата', { exact: true }).fill('2025-01-12');
-  await page.getByRole('button', { name: 'Сохранить историю', exact: true }).click();
-  await expect(page.getByRole('dialog')).toHaveCount(0);
-  await page.reload({ waitUntil: 'networkidle' });
-  await expect(page.locator('.couple-title')).toContainText('Маша');
-  await expect(page.locator('.couple-title')).toContainText('Саша');
-  await expect(page.locator('.hud-year')).toHaveText('2025');
-  await page.getByRole('button', { name: 'Май, воспоминания собраны' }).click();
-  await expect(page.locator('.memory-paper')).toBeVisible();
-  await page.getByRole('button', { name: 'Фото 6' }).click();
-  await expect(page.locator('.memory-caption')).toHaveText('Наш настоящий завтрак. Проверка личной истории.');
-  await expect(page.locator('.memory-photo')).toHaveAttribute('src', /^data:image\/jpeg/);
-  await expect(page.locator('.memory-date')).toContainText('12 января');
-  await page.keyboard.press('Escape');
-  console.log('PASS: custom names, year, photo, caption and date survive reload');
-
-  await page.getByRole('button', { name: 'Сделать игру своей' }).click();
-  await page.getByRole('tab', { name: 'Письмо', exact: true }).click();
-  await page.getByLabel('Ваше письмо').fill('Это наше особенное письмо. Люблю тебя!');
-  await page.getByRole('button', { name: 'Посмотреть финальный подарок' }).click();
-  await page.getByRole('button', { name: 'Развернуть подарок', exact: true }).last().click();
-  await expect(page.locator('.letter-body')).toContainText('Это наше особенное письмо. Люблю тебя!');
-  console.log('PASS: final-letter preview shows edited letter without voice UI');
-  await page.keyboard.press('Escape');
-  await page.getByRole('tab', { name: 'Письмо', exact: true }).click();
-  await expect(page.getByLabel('Ваше письмо')).toHaveValue('Это наше особенное письмо. Люблю тебя!');
-  await page.getByRole('tab', { name: 'Герои', exact: true }).click();
-  await page.getByRole('button', { name: 'Начать путешествие заново' }).click();
-  await page.getByRole('button', { name: 'Да, сбросить прогресс' }).click();
-  await page.getByRole('button', { name: 'Сохранить историю', exact: true }).click();
-  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
-  console.log('PASS: final-letter preview preserves draft; progress reset preserves story');
+  // Редактор скрыт для игроков (публичный сайт)
+  await expect(page.getByRole('button', { name: 'Сделать игру своей' })).toHaveCount(0);
+  console.log('PASS: editor button hidden (public site)');
 
   await page.getByRole('button', { name: 'Включить музыку' }).click();
   await expect(page.getByRole('button', { name: 'Выключить музыку' })).toHaveAttribute('aria-pressed', 'true');
@@ -228,12 +191,9 @@ try {
   await mobile.screenshot({ path: 'artifacts/mobile-album.png' });
   expect(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await mobile.getByRole('button', { name: 'Закрыть', exact: true }).click();
-  await mobile.getByRole('button', { name: 'Сделать игру своей' }).click();
-  await mobile.screenshot({ path: 'artifacts/mobile-editor.png' });
-  await expect(mobile.getByRole('button', { name: 'Сохранить историю', exact: true })).toBeInViewport();
-  expect(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await mobile.getByRole('button', { name: 'Закрыть', exact: true }).click();
-  console.log('PASS: touch layout, collapsible journal, album and editor on mobile');
+  await expect(mobile.getByRole('button', { name: 'Сделать игру своей' })).toHaveCount(0);
+  await mobile.screenshot({ path: 'artifacts/mobile-main.png' });
+  console.log('PASS: touch layout and collapsible journal on mobile');
 
   for (const [width, height] of [[320, 568], [360, 640], [844, 390], [768, 1024], [1920, 1080]]) {
     await mobile.setViewportSize({ width, height });
@@ -242,11 +202,9 @@ try {
     await expect(mobile.locator('.journey-button')).toBeInViewport();
     if (width <= 640 && height >= 501) {
       const speech = await mobile.locator('.speech-bubble').boundingBox();
-      const editorButton = await mobile.locator('.customize-button').boundingBox();
       const heroes = await mobile.locator('.hero-pair').boundingBox();
       const action = await mobile.locator('.journey-action').boundingBox();
       const chest = await mobile.locator('.world-chest').boundingBox();
-      expect(speech.y).toBeGreaterThan(editorButton.y + editorButton.height);
       expect(heroes.y + heroes.height).toBeLessThan(action.y);
       const separate = speech.x + speech.width <= chest.x || speech.x >= chest.x + chest.width || speech.y + speech.height <= chest.y || speech.y >= chest.y + chest.height;
       expect(separate).toBe(true);

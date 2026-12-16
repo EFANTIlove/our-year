@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 /** База приложения: '/' в разработке, '/our-year/' на GitHub Pages. */
 export const baseUrl = import.meta.env.BASE_URL;
 

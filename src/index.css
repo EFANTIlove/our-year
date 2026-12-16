@@ -131,7 +131,7 @@ h1, h2, p { margin: 0; }
 .story-progress > i.filled { background: #c6a35a; }
 .hud-footnote { font-family: Handwriting, cursive; font-size: 21px; text-align: center; color: #9a8667; margin-top: 13px; }
 .hud-letter { font-size: 10px !important; margin: 10px auto 0; }
-.customize-button { width: 100%; padding: 15px 9px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 0; color: #f8f2df; font-size: 11px; text-shadow: 0 1px 3px #142138; transition: color .2s; }
+.customize-button { display: none; }
 .customize-button svg { opacity: .75; }
 .customize-button:hover { color: #ffe09b; }
 .customize-button > svg:last-child { margin-left: 5px; }

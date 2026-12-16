@@ -147,7 +147,6 @@ export default function App() {
     setShowWelcome(false);
   };
   const startFromWelcome = () => dismissWelcome();
-  const customizeFromWelcome = () => { dismissWelcome(); editStory(); };
   const helpFromWelcome = () => { dismissWelcome(); setOverlay('help'); };
   const saveEditor = async (updated: Story) => {
     await writeStory(updated);
@@ -177,7 +176,7 @@ export default function App() {
   };
 
   return <div className="app-shell">
-    {showWelcome && ready && <WelcomeScreen story={story} onStart={startFromWelcome} onCustomize={customizeFromWelcome} onHelp={helpFromWelcome} />}
+    {showWelcome && ready && <WelcomeScreen story={story} onStart={startFromWelcome} onHelp={helpFromWelcome} />}
     <header className="game-header">
       <a className="brand" href="./" aria-label="Наш год - главная"><span className="brand-icon"><PixelHeart /><i /></span><span><strong>НАШ ГОД</strong><small>Маленькая игра о большой любви</small></span></a>
       <button className="couple-title" onClick={editStory} title="Изменить имена героев"><span>{story.sender}</span><PixelHeart /><span>{story.recipient}</span><Icon name="edit" size={13} /></button>
