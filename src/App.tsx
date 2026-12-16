@@ -179,7 +179,7 @@ export default function App() {
     {showWelcome && ready && <WelcomeScreen story={story} onStart={startFromWelcome} onHelp={helpFromWelcome} />}
     <header className="game-header">
       <a className="brand" href="./" aria-label="Наш год - главная"><span className="brand-icon"><PixelHeart /><i /></span><span><strong>НАШ ГОД</strong><small>Маленькая игра о большой любви</small></span></a>
-      <button className="couple-title" onClick={editStory} title="Изменить имена героев"><span>{story.sender}</span><PixelHeart /><span>{story.recipient}</span><Icon name="edit" size={13} /></button>
+      <span className="couple-title"><span>{story.sender}</span><PixelHeart /><span>{story.recipient}</span></span>
       <div className="header-tools"><button className={`icon-button ${music ? 'is-on' : ''}`} onClick={toggleMusic} aria-label={music ? 'Выключить музыку' : 'Включить музыку'} aria-pressed={music} title={music ? 'Выключить музыку' : 'Включить музыку'}><Icon name={music ? 'sound' : 'mute'} /></button><button className="icon-button fullscreen-button" onClick={toggleFullscreen} aria-label={fullscreen ? 'Выйти из полноэкранного режима' : 'На весь экран'} aria-pressed={fullscreen} title="На весь экран"><Icon name="expand" /></button><span className="tool-separator" /><button className="icon-button help-button" onClick={() => setOverlay('help')} aria-label="Как играть" title="Как играть"><Icon name="help" /></button></div>
     </header>
 
